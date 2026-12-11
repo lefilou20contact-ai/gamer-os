@@ -6,16 +6,21 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    container:
+      image: debian:bookworm
+      options: --privileged
     steps:
-      - uses: actions/checkout@v4
       - name: Install live-build
         run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso
+          apt-get update
+          apt-get install -y git live-build debootstrap squashfs-tools xorriso \
+            isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed \
+            shim-signed mtools dosfstools zip dos2unix ca-certificates
+      - uses: actions/checkout@v4
       - name: Fix line endings
-        run: find . -type f -not -path './.git/*' \( -name '*.sh' -o -name '*.list.chroot' -o -name '*.hook.chroot' -o -name '*.conf' -o -name 'install-prism' -o -name '.xinitrc' -o -name '.bash_profile' \) -exec sed -i 's/\r$//' {} +
+        run: find . -type f -not -path './.git/*' -exec dos2unix -q {} + || true
       - name: Build ISO
-        run: sudo bash build.sh
+        run: bash build.sh
       - name: Checksum
         run: sha256sum gameros.iso > gameros.iso.sha256
       - uses: actions/upload-artifact@v4
