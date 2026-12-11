@@ -1,0 +1,8 @@
+# Ideapad 120S-11IAP: Celeron N3350 = 2 coeurs / 4 Go. Mode survie.
+# Prism > Parametres > Java > Arguments JVM:
+-XX:+UseG1GC -XX:MaxGCPauseMillis=50 -XX:ParallelGCThreads=1 -XX:ConcGCThreads=1 -Xms768M -Xmx1536M
+# Minecraft 1.20.1 + Fabric + Sodium + Lithium + FerriteCore + EntityCulling (+ Starlight si <1.20)
+# Options: distance 4, simulation 5, particules minimales, FPS max 30, VSync off, nuages off.
+# OBS: Parametres > Sortie > Mode avance > Encodeur "FFMPEG VAAPI H.264"
+#      peripherique /dev/dri/renderD128, sortie 854x480 (480p), 30 fps, debit 1200 kb/s, preset LP.
+# Capture ecran: "Capture d'ecran (XSHM)". Ferme tout le reste.

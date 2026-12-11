@@ -1,0 +1,24 @@
+name: Build GamerOS ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install live-build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso
+      - name: Build ISO
+        run: sudo ./build.sh
+      - name: Checksum
+        run: sha256sum gameros.iso > gameros.iso.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gameros
+          path: |
+            gameros.iso
+            gameros.iso.sha256

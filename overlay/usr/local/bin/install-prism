@@ -1,0 +1,9 @@
+#!/bin/bash
+# Telecharge Prism Launcher (AppImage extrait, sans FUSE) dans ~/prism
+set -e
+mkdir -p ~/prism && cd ~/prism
+url=$(curl -s https://api.github.com/repos/PrismLauncher/PrismLauncher/releases/latest \
+  | grep browser_download_url | grep -i 'Linux-AppImage-x86_64\|x86_64.AppImage' | grep -vi zsync | head -1 | cut -d'"' -f4)
+curl -L -o prism.AppImage "$url"
+chmod +x prism.AppImage && ./prism.AppImage --appimage-extract >/dev/null
+echo "Lance: ~/prism/squashfs-root/AppRun"
