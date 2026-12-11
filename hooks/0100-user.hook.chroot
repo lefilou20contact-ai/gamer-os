@@ -1,8 +1,10 @@
 #!/bin/bash
 set -e
-useradd -m -s /bin/bash -G audio,video,netdev,sudo user || true
+id user >/dev/null 2>&1 || useradd -m -s /bin/bash -G audio,video,netdev,sudo user
 echo "user:user" | chpasswd
-systemctl enable zramswap.service NetworkManager.service || true
+cp -a /etc/skel/. /home/user/ && chown -R user:user /home/user
+systemctl enable lightdm.service zramswap.service NetworkManager.service earlyoom.service || true
+systemctl set-default graphical.target
 systemctl mask apt-daily.timer apt-daily-upgrade.timer man-db.timer || true
 apt-get clean
 rm -rf /usr/share/doc/* /usr/share/man/* /usr/share/locale/[a-df-z]* /var/lib/apt/lists/*
