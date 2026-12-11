@@ -12,8 +12,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y live-build debootstrap squashfs-tools xorriso
+      - name: Fix line endings
+        run: find . -type f -not -path './.git/*' \( -name '*.sh' -o -name '*.list.chroot' -o -name '*.hook.chroot' -o -name '*.conf' -o -name 'install-prism' -o -name '.xinitrc' -o -name '.bash_profile' \) -exec sed -i 's/\r$//' {} +
       - name: Build ISO
-        run: sudo ./build.sh
+        run: sudo bash build.sh
       - name: Checksum
         run: sha256sum gameros.iso > gameros.iso.sha256
       - uses: actions/upload-artifact@v4

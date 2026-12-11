@@ -4,4 +4,3 @@ Debian 12 + Openbox + OBS + Java 17. Optimise pour Lenovo IdeaPad 120S-11IAP (N3
 2. Flasher avec Rufus/balenaEtcher. Login auto: user / mot de passe: user (a changer).
 3. Clic droit bureau -> "Install Prism Launcher", puis Minecraft (Sodium+Lithium+FerriteCore).
 4. Voir ~/.minecraft-jvm-args.txt pour reglages Java/OBS.
-# gamer-os
